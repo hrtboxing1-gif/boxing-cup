@@ -63,7 +63,7 @@
   /* V2.6 弹窗打开：暗幕压住馆内画面（z18在panel z20之下，pointer-events:none不挡panel/nav点击），主力卡隐去 */
   #app.panel-open::before{content:"";position:absolute;inset:0;z-index:18;background:rgba(10,8,6,0.48);pointer-events:none}
   #app.panel-open #schedCard{opacity:0;pointer-events:none}
-  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;border-bottom:1.5px solid rgba(200,155,60,.5)}
+  .panel-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;border-bottom:1.5px solid rgba(200,155,60,.5)}
   .panel-head h2{font-size:19px;color:#F6DC92;letter-spacing:1px;flex:1;min-width:0}
   /* V2.8.1 反馈入口：面板头关闭键左侧，视觉高44、透明外圈热区兜到48，不挤标题与关闭键 */
   .fb-btn{position:relative;height:44px;min-height:44px;padding:0 14px;margin-right:6px;border-radius:999px;border:2px solid #C89B3C;background:rgba(24,21,18,.85);color:#F6DC92;font-size:13px;font-weight:900;cursor:pointer;flex:none}
@@ -72,7 +72,7 @@
   /* 诊断码文本框允许长按全选复制（覆盖全局禁选） */
   .diag-code{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:12px;border:1.5px solid rgba(200,155,60,.6);background:#181512;color:#FFE7B3;font-size:12px;line-height:1.55;font-family:inherit;resize:none;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
   .close{width:48px;height:48px;min-width:48px;border-radius:50%;border:2px solid #C89B3C;background:#26201B;color:#F6DC92;font-size:18px;font-weight:900;cursor:pointer}
-  .panel-body{flex:1;overflow-y:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  .panel-body{flex:1;min-height:0;overflow-y:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
   .card{background:#26201B;border:1.5px solid rgba(200,155,60,.55);border-radius:14px;padding:11px 12px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,231,179,0.26)}
   .card h3{font-size:16px;color:#F6DC92;margin-bottom:4px}
   .card p{font-size:13px;color:#e8dcc0;line-height:1.5}
@@ -110,11 +110,14 @@
   .toast{position:absolute;left:50%;top:calc(var(--safe-top) + 56px);bottom:auto;transform:translateX(-50%);z-index:40;max-width:82%;padding:10px 18px;border-radius:999px;background:rgba(24,21,18,.94);border:2px solid #F6DC92;color:#FFE7B3;font-size:15px;font-weight:800;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s}
   .toast.show{opacity:1}
   /* 确认/事件/器械小浮窗 */
-  #confirmBox{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:0 var(--safe-right) 0 var(--safe-left)}
+  #confirmBox{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:calc(var(--safe-top) + 8px) var(--safe-right) calc(var(--safe-bottom) + 8px) var(--safe-left)}
   #confirmBox.show{display:flex}
   #confirmBox .veil{position:absolute;inset:0;background:rgba(10,8,6,.55)}
-  #confirmCard{position:relative;width:100%;max-width:340px;background:rgba(24,21,18,.97);border:2.5px solid #C89B3C;border-radius:20px;color:#FFE7B3;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-  #confirmCard h3{font-size:18px;color:#F6DC92;margin-bottom:6px}
+  /* 长浮窗（技能选择等）：卡片限高、内部滚动，关闭键常驻右上角不随内容滑走 */
+  #confirmCard{position:relative;width:100%;max-width:340px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;background:rgba(24,21,18,.97);border:2.5px solid #C89B3C;border-radius:20px;color:#FFE7B3;padding:16px 12px 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #confirmBody{flex:1;min-height:0;overflow-y:auto;padding-right:4px;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+  .confirm-close{position:absolute;top:8px;right:8px;z-index:2;width:48px;height:48px;min-width:48px;border-radius:50%;border:2px solid #C89B3C;background:#26201B;color:#F6DC92;font-size:18px;font-weight:900;cursor:pointer;display:none}
+  #confirmCard h3{font-size:18px;color:#F6DC92;margin-bottom:6px;padding-right:52px;min-height:34px}
   #confirmCard p{font-size:14px;color:#e8dcc0;line-height:1.55;margin-bottom:8px}
   #confirmCard .acts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
   #confirmCard .acts button{min-height:52px;border-radius:14px;border:2.5px solid #120E0B;background:linear-gradient(180deg,#F6DC92,#C89B3C);color:#26201B;font-size:15px;font-weight:900;cursor:pointer;padding:6px 10px}
@@ -122,7 +125,7 @@
   #confirmCard .acts button:disabled{opacity:.45}
 
   /* V2.6 选手看板：紧凑横向胶囊切换栏（高48）/ 身份卡 / 四键操作栏；招募试训 / 技能书沿用下段 */
-  .strip{display:flex;align-items:center;gap:6px;height:48px;overflow-x:auto;overflow-y:hidden;padding:0 2px;margin-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .strip{display:flex;align-items:center;gap:6px;height:48px;overflow-x:auto;overflow-y:hidden;padding:0 2px;margin-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior:contain}
   .strip::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:44px;min-height:44px;padding:4px 10px 4px 5px;border-radius:999px;border:2px solid rgba(200,155,60,.6);background:#26201B;color:#FFE7B3;cursor:pointer;text-align:left;white-space:nowrap}
   .chip.sel{border-color:#FFE7B3;outline:2px solid #C89B3C;background:linear-gradient(180deg,#3a2f22,#26201B)}
@@ -219,7 +222,7 @@
   <button type="button" id="countBtn">稳住！数到8再起！</button>
   <div id="confirmBox">
     <div class="veil" id="confirmVeil"></div>
-    <div id="confirmCard"><div id="confirmBody"></div></div>
+    <div id="confirmCard"><button class="confirm-close" id="confirmClose" type="button" aria-label="关闭">✕</button><div id="confirmBody"></div></div>
   </div>
 </div>
 
@@ -230,6 +233,6 @@
 
 
 
-<script>/* build 202612261858 */(function(){var V='202612261858.'+Date.now(),L=['./src/data/gameConfig.js','./src/data/v2Config.js','./src/audio/audioManager.js','./src/core/boxingCore.js','./src/ui/fighter.js','./src/ui/gym.js','./src/ui/arena.js','./src/ui/app.js'],i=0;function next(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i]+'?v='+V;s.onload=function(){i++;next();};s.onerror=function(){var r=document.createElement('script');r.src=L[i];r.onload=function(){i++;next();};r.onerror=function(){i++;next();};document.body.appendChild(r);};document.body.appendChild(s);}next();})();</script>
+<script>/* build 202612261911 */(function(){var V='202612261911.'+Date.now(),L=['./src/data/gameConfig.js','./src/data/v2Config.js','./src/audio/audioManager.js','./src/core/boxingCore.js','./src/ui/fighter.js','./src/ui/gym.js','./src/ui/arena.js','./src/ui/app.js'],i=0;function next(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i]+'?v='+V;s.onload=function(){i++;next();};s.onerror=function(){var r=document.createElement('script');r.src=L[i];r.onload=function(){i++;next();};r.onerror=function(){i++;next();};document.body.appendChild(r);};document.body.appendChild(s);}next();})();</script>
 </body>
 </html>
