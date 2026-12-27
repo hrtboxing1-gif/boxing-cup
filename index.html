@@ -229,10 +229,20 @@
   .help-lines b{color:#F6DC92}
   .welcome-lines p{font-size:15px !important;margin-bottom:10px !important}
   .welcome-lines b{color:#F6DC92}
+  /* 首屏顺滑补丁（待周一封版上线）：黑金加载遮罩盖住金币0占位与空白画布，首帧后淡出 */
+  #bootMask{position:absolute;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 38%,#3a2c1c 0%,#181512 55%,#120E0B 100%);transition:opacity .28s ease}
+  #bootMask.hide{opacity:0;pointer-events:none}
+  #bootMask .boot-title{color:#F6DC92;font-size:22px;font-weight:900;letter-spacing:2px;animation:bootPulse 1.1s ease-in-out infinite}
+  #bootMask .boot-bar{width:132px;height:4px;border-radius:999px;background:rgba(200,155,60,.25);overflow:hidden}
+  #bootMask .boot-bar i{display:block;height:100%;width:45%;border-radius:999px;background:linear-gradient(90deg,#C89B3C,#FFE7B3);animation:bootSlide 1s ease-in-out infinite}
+  @keyframes bootPulse{0%,100%{opacity:.72}50%{opacity:1}}
+  @keyframes bootSlide{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
 </style>
 </head>
 <body>
 <div id="app">
+  <div id="bootMask" aria-hidden="true"><div class="boot-title">黑金拳馆准备中…</div><div class="boot-bar"><i></i></div></div>
+  <script>/* 遮罩兜底：脚本异常/加载失败时超时自撤，绝不卡死首屏 */setTimeout(function(){var m=document.getElementById('bootMask');if(m&&m.parentNode)m.parentNode.removeChild(m);},6000);</script>
   <canvas id="gameCanvas"></canvas>
   <div class="hud" id="hudBar">
     <div class="pill" id="hudDate">1年1月1周·早</div>
@@ -293,6 +303,6 @@
 
 
 
-<script>/* build 202612270639 */(function(){var V='202612270639.'+Date.now(),L=['./src/data/gameConfig.js','./src/data/v2Config.js','./src/audio/audioManager.js','./src/core/boxingCore.js','./src/ui/fighter.js','./src/ui/gym.js','./src/ui/arena.js','./src/ui/app.js'],i=0;function next(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i]+'?v='+V;s.onload=function(){i++;next();};s.onerror=function(){var r=document.createElement('script');r.src=L[i];r.onload=function(){i++;next();};r.onerror=function(){i++;next();};document.body.appendChild(r);};document.body.appendChild(s);}next();})();</script>
+<script>/* build 202612270929 */(function(){var V='202612270929.'+Date.now(),L=['./src/data/gameConfig.js','./src/data/v2Config.js','./src/audio/audioManager.js','./src/core/boxingCore.js','./src/ui/fighter.js','./src/ui/gym.js','./src/ui/arena.js','./src/ui/app.js'],i=0;function next(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i]+'?v='+V;s.onload=function(){i++;next();};s.onerror=function(){var r=document.createElement('script');r.src=L[i];r.onload=function(){i++;next();};r.onerror=function(){i++;next();};document.body.appendChild(r);};document.body.appendChild(s);}next();})();</script>
 </body>
 </html>
