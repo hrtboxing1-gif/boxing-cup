@@ -128,13 +128,14 @@
   #confirmCard .acts button:disabled{opacity:.45}
 
   /* V2.6 选手看板：紧凑横向胶囊切换栏（高48）/ 身份卡 / 四键操作栏；招募试训 / 技能书沿用下段 */
-  .strip{display:flex;align-items:center;gap:6px;height:48px;overflow-x:auto;overflow-y:hidden;padding:0 2px;margin-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior:contain}
-  .strip::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:44px;min-height:44px;padding:4px 10px 4px 5px;border-radius:999px;border:2px solid rgba(200,155,60,.6);background:#26201B;color:#FFE7B3;cursor:pointer;text-align:left;white-space:nowrap}
+  /* V3.1.0 胶囊条自动换行：3-4人两行全展示，不再横滑出屏无提示 */
+  .strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:48px;padding:0 2px;margin-bottom:6px}
+  .chip{flex:0 1 auto;max-width:100%;display:flex;align-items:center;gap:4px;height:44px;min-height:44px;padding:4px 8px 4px 4px;border-radius:999px;border:2px solid rgba(200,155,60,.6);background:#26201B;color:#FFE7B3;cursor:pointer;text-align:left;white-space:nowrap}
   .chip.sel{border-color:#FFE7B3;outline:2px solid #C89B3C;background:linear-gradient(180deg,#3a2f22,#26201B)}
-  .chip .face{width:26px;height:26px;min-width:26px;border-radius:50%;border:2.5px solid #120E0B;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#26201B}
+  .chip .face{width:24px;height:24px;min-width:24px;border-radius:50%;border:2.5px solid #120E0B;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#26201B}
   .chip .cn{font-size:13px;font-weight:900;color:#F6DC92;white-space:nowrap}
-  .chip .tag{margin:0;padding:1px 6px;font-size:10.5px}
+  .chip .tag{margin:0;padding:1px 5px;font-size:10px}
+  .promo-btn{white-space:nowrap;font-size:13px !important}
   .board-id{padding:9px 10px;margin-bottom:6px}
   .board-id h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:15px;line-height:1.35;margin:0}
   .board-id .tag{margin:0;padding:1px 6px;font-size:10.5px;white-space:nowrap}
@@ -215,8 +216,9 @@
   .tutorial-guide .tg-text{flex:1;min-width:0;font-size:12px;font-weight:900;line-height:1.35}
   .tutorial-guide .tg-go{flex:none;min-height:44px;padding:0 10px;border-radius:11px;border:2.5px solid #120E0B;background:linear-gradient(180deg,#FFE7B3,#C89B3C);color:#26201B;font-size:13px;font-weight:900;cursor:pointer}
   .tutorial-guide .tg-skip{flex:none;min-width:44px;min-height:44px;padding:0 4px;border:0;background:transparent;color:#e8dcc0;font-size:12px;font-weight:800;cursor:pointer}
-  .tutorial-pulse{animation:tutorialPulse 1.05s ease-in-out infinite !important}
-  @keyframes tutorialPulse{0%,100%{box-shadow:0 0 0 0 rgba(246,220,146,.25),0 4px 0 #120E0B;filter:brightness(1)}50%{box-shadow:0 0 22px 5px rgba(246,220,146,.95),0 4px 0 #120E0B;filter:brightness(1.18)}}
+  /* V3.1.1 呼吸金光只动 transform/opacity（合成层），禁 box-shadow/filter 动画重绘 */
+  .tutorial-pulse{box-shadow:0 0 18px 3px rgba(246,220,146,.85),0 4px 0 #120E0B;animation:tutorialPulse 1.05s ease-in-out infinite !important;will-change:transform,opacity}
+  @keyframes tutorialPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.045);opacity:.86}}
   .tutorial-bubble{position:absolute;z-index:13;display:none;transform:translate(-50%,-100%);padding:6px 10px;border-radius:999px;background:linear-gradient(180deg,#FFE7B3,#C89B3C);border:2px solid #120E0B;color:#26201B;font-size:13px;font-weight:900;white-space:nowrap;pointer-events:none;box-shadow:0 0 16px rgba(246,220,146,.8);animation:tutorialBob 1s ease-in-out infinite}
   .tutorial-bubble.show{display:block}
   .tutorial-bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#C89B3C;border-right:2px solid #120E0B;border-bottom:2px solid #120E0B;transform:translateX(-50%) rotate(45deg)}
@@ -291,6 +293,6 @@
 
 
 
-<script>/* build 202612270537 */(function(){var V='202612270537.'+Date.now(),L=['./src/data/gameConfig.js','./src/data/v2Config.js','./src/audio/audioManager.js','./src/core/boxingCore.js','./src/ui/fighter.js','./src/ui/gym.js','./src/ui/arena.js','./src/ui/app.js'],i=0;function next(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i]+'?v='+V;s.onload=function(){i++;next();};s.onerror=function(){var r=document.createElement('script');r.src=L[i];r.onload=function(){i++;next();};r.onerror=function(){i++;next();};document.body.appendChild(r);};document.body.appendChild(s);}next();})();</script>
+<script>/* build 202612270601 */(function(){var V='202612270601.'+Date.now(),L=['./src/data/gameConfig.js','./src/data/v2Config.js','./src/audio/audioManager.js','./src/core/boxingCore.js','./src/ui/fighter.js','./src/ui/gym.js','./src/ui/arena.js','./src/ui/app.js'],i=0;function next(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i]+'?v='+V;s.onload=function(){i++;next();};s.onerror=function(){var r=document.createElement('script');r.src=L[i];r.onload=function(){i++;next();};r.onerror=function(){i++;next();};document.body.appendChild(r);};document.body.appendChild(s);}next();})();</script>
 </body>
 </html>
