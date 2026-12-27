@@ -107,7 +107,7 @@
   .shop-tabs{position:sticky;top:-10px;z-index:3;background:rgba(24,21,18,.97);padding:6px 0 4px;margin:-6px 0 10px}
   .card.syn-on{border-color:#F6DC92;box-shadow:inset 0 1px 0 rgba(255,231,179,0.26),0 0 14px rgba(246,220,146,.35)}
   .tag.aura{background:linear-gradient(180deg,#FFE7B3,#C89B3C);color:#26201B}
-  .toast{position:absolute;left:50%;top:calc(var(--safe-top) + 120px);bottom:auto;transform:translateX(-50%);z-index:40;max-width:82%;padding:10px 18px;border-radius:999px;background:rgba(24,21,18,.94);border:2px solid #F6DC92;color:#FFE7B3;font-size:15px;font-weight:800;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s}
+  .toast{position:absolute;left:50%;top:calc(var(--safe-top) + 188px);bottom:auto;transform:translateX(-50%);z-index:40;max-width:82%;padding:10px 18px;border-radius:999px;background:rgba(24,21,18,.94);border:2px solid #F6DC92;color:#FFE7B3;font-size:15px;font-weight:800;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s}
   .toast.show{opacity:1}
   /* 确认/事件/器械小浮窗 */
   #confirmBox{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:calc(var(--safe-top) + 8px) var(--safe-right) calc(var(--safe-bottom) + 8px) var(--safe-left)}
@@ -209,6 +209,24 @@
   .exam-row.ok span{color:#69DB7C}
   .exam-row.no span{color:#8A7F6A}
   .exam-row.no{opacity:.78}
+  /* V3.0.4 新手引导：指引条/呼吸金光/器械气泡/擂台提示/速查卡 */
+  .tutorial-guide{position:absolute;top:calc(var(--safe-top) + 124px);left:var(--safe-left);right:var(--safe-right);z-index:13;display:none;align-items:center;gap:6px;min-height:48px;padding:5px 6px 5px 10px;border-radius:14px;background:rgba(24,21,18,.94);border:2px solid #F6DC92;color:#FFE7B3;box-shadow:0 0 16px rgba(246,220,146,.45)}
+  .tutorial-guide.show{display:flex}
+  .tutorial-guide .tg-text{flex:1;min-width:0;font-size:12px;font-weight:900;line-height:1.35}
+  .tutorial-guide .tg-go{flex:none;min-height:44px;padding:0 10px;border-radius:11px;border:2.5px solid #120E0B;background:linear-gradient(180deg,#FFE7B3,#C89B3C);color:#26201B;font-size:13px;font-weight:900;cursor:pointer}
+  .tutorial-guide .tg-skip{flex:none;min-width:44px;min-height:44px;padding:0 4px;border:0;background:transparent;color:#e8dcc0;font-size:12px;font-weight:800;cursor:pointer}
+  .tutorial-pulse{animation:tutorialPulse 1.05s ease-in-out infinite !important}
+  @keyframes tutorialPulse{0%,100%{box-shadow:0 0 0 0 rgba(246,220,146,.25),0 4px 0 #120E0B;filter:brightness(1)}50%{box-shadow:0 0 22px 5px rgba(246,220,146,.95),0 4px 0 #120E0B;filter:brightness(1.18)}}
+  .tutorial-bubble{position:absolute;z-index:13;display:none;transform:translate(-50%,-100%);padding:6px 10px;border-radius:999px;background:linear-gradient(180deg,#FFE7B3,#C89B3C);border:2px solid #120E0B;color:#26201B;font-size:13px;font-weight:900;white-space:nowrap;pointer-events:none;box-shadow:0 0 16px rgba(246,220,146,.8);animation:tutorialBob 1s ease-in-out infinite}
+  .tutorial-bubble.show{display:block}
+  .tutorial-bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#C89B3C;border-right:2px solid #120E0B;border-bottom:2px solid #120E0B;transform:translateX(-50%) rotate(45deg)}
+  @keyframes tutorialBob{0%,100%{margin-top:0}50%{margin-top:-5px}}
+  .tutorial-arena-hint{position:absolute;left:var(--safe-left);right:var(--safe-right);bottom:calc(var(--safe-bottom) + 68px);z-index:16;display:none;padding:9px 12px;border-radius:14px;background:rgba(24,21,18,.94);border:2px solid #F6DC92;color:#FFE7B3;font-size:13px;font-weight:900;line-height:1.4;text-align:center;box-shadow:0 0 18px rgba(246,220,146,.55);pointer-events:none}
+  .tutorial-arena-hint.show{display:block}
+  .help-lines p{margin:0 0 9px !important;font-size:13.5px !important;line-height:1.5 !important}
+  .help-lines b{color:#F6DC92}
+  .welcome-lines p{font-size:15px !important;margin-bottom:10px !important}
+  .welcome-lines b{color:#F6DC92}
 </style>
 </head>
 <body>
@@ -219,6 +237,7 @@
     <div class="pill"><span>金币</span><b id="hudGold">0</b><span>拳魂</span><b id="hudSoul">0</b></div>
     <div class="spacer"></div>
     <button class="round-btn" id="speedBtn" type="button" aria-label="切换倍速">1倍</button>
+    <button class="round-btn" id="helpBtn" type="button" aria-label="玩法速查">?</button>
     <button class="round-btn" id="muteBtn" type="button" aria-label="静音开关">🔊</button>
   </div>
   <div class="sched-card" id="schedCard">
@@ -231,6 +250,9 @@
     </div>
     <button class="go" id="schedBtn" type="button">点击赛事签约</button>
   </div>
+  <div class="tutorial-guide" id="tutorialGuide"><div class="tg-text" id="tutorialGuideText"></div><button class="tg-go" id="tutorialGoBtn" type="button">去完成</button><button class="tg-skip" id="tutorialSkipBtn" type="button">跳过</button></div>
+  <div class="tutorial-bubble" id="tutorialBubble">点我加练</div>
+  <div class="tutorial-arena-hint" id="tutorialArenaHint">看顶栏对手风格 → 点亮着金光的战术键就能【战术克制】压着打！</div>
   <div class="toast" id="toast"></div>
   <div class="panel" id="panel">
     <div class="panel-head"><h2 id="panelTitle">赛事</h2><button class="fb-btn" id="feedbackBtn" type="button">反馈</button><button class="close" id="panelClose" type="button">✕</button></div>
@@ -267,6 +289,6 @@
 
 
 
-<script>/* build 202612262119 */(function(){var V='202612262119.'+Date.now(),L=['./src/data/gameConfig.js','./src/data/v2Config.js','./src/audio/audioManager.js','./src/core/boxingCore.js','./src/ui/fighter.js','./src/ui/gym.js','./src/ui/arena.js','./src/ui/app.js'],i=0;function next(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i]+'?v='+V;s.onload=function(){i++;next();};s.onerror=function(){var r=document.createElement('script');r.src=L[i];r.onload=function(){i++;next();};r.onerror=function(){i++;next();};document.body.appendChild(r);};document.body.appendChild(s);}next();})();</script>
+<script>/* build 202612270525 */(function(){var V='202612270525.'+Date.now(),L=['./src/data/gameConfig.js','./src/data/v2Config.js','./src/audio/audioManager.js','./src/core/boxingCore.js','./src/ui/fighter.js','./src/ui/gym.js','./src/ui/arena.js','./src/ui/app.js'],i=0;function next(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i]+'?v='+V;s.onload=function(){i++;next();};s.onerror=function(){var r=document.createElement('script');r.src=L[i];r.onload=function(){i++;next();};r.onerror=function(){i++;next();};document.body.appendChild(r);};document.body.appendChild(s);}next();})();</script>
 </body>
 </html>
