@@ -253,6 +253,8 @@
   <div class="tutorial-guide" id="tutorialGuide"><div class="tg-text" id="tutorialGuideText"></div><button class="tg-go" id="tutorialGoBtn" type="button">去完成</button><button class="tg-skip" id="tutorialSkipBtn" type="button">跳过</button></div>
   <div class="tutorial-bubble" id="tutorialBubble">点我加练</div>
   <div class="tutorial-arena-hint" id="tutorialArenaHint">看顶栏对手风格 → 点亮着金光的战术键就能【战术克制】压着打！</div>
+  <!-- V3.0.4 iOS静音键穿透：极小静音WAV内联，首次触屏播放切Playback通道，零外部音频 -->
+  <audio id="silentAudio" preload="auto" loop playsinline webkit-playsinline x-webkit-airplay="deny" aria-hidden="true" style="display:none" src="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=="></audio>
   <div class="toast" id="toast"></div>
   <div class="panel" id="panel">
     <div class="panel-head"><h2 id="panelTitle">赛事</h2><button class="fb-btn" id="feedbackBtn" type="button">反馈</button><button class="close" id="panelClose" type="button">✕</button></div>
@@ -289,6 +291,6 @@
 
 
 
-<script>/* build 202612270525 */(function(){var V='202612270525.'+Date.now(),L=['./src/data/gameConfig.js','./src/data/v2Config.js','./src/audio/audioManager.js','./src/core/boxingCore.js','./src/ui/fighter.js','./src/ui/gym.js','./src/ui/arena.js','./src/ui/app.js'],i=0;function next(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i]+'?v='+V;s.onload=function(){i++;next();};s.onerror=function(){var r=document.createElement('script');r.src=L[i];r.onload=function(){i++;next();};r.onerror=function(){i++;next();};document.body.appendChild(r);};document.body.appendChild(s);}next();})();</script>
+<script>/* build 202612270531 */(function(){var V='202612270531.'+Date.now(),L=['./src/data/gameConfig.js','./src/data/v2Config.js','./src/audio/audioManager.js','./src/core/boxingCore.js','./src/ui/fighter.js','./src/ui/gym.js','./src/ui/arena.js','./src/ui/app.js'],i=0;function next(){if(i>=L.length)return;var s=document.createElement('script');s.src=L[i]+'?v='+V;s.onload=function(){i++;next();};s.onerror=function(){var r=document.createElement('script');r.src=L[i];r.onload=function(){i++;next();};r.onerror=function(){i++;next();};document.body.appendChild(r);};document.body.appendChild(s);}next();})();</script>
 </body>
 </html>
